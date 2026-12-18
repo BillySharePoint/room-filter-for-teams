@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Room Filter for Microsoft Teams</title>
+    <link rel="stylesheet" href="popup.css" />
+  </head>
+  <body>
+    <header class="top">
+      <h1>Room Filter for Microsoft Teams</h1>
+      <p id="summary" class="summary"></p>
+    </header>
+
+    <p class="hint">
+      Switch off what this computer shouldn't show. Use <strong>Set as room</strong> on this computer's channel:
+      it's always shown.
+    </p>
+
+    <main id="list"></main>
+
+    <p id="empty" class="hint empty" hidden>
+      No teams found yet. Open Microsoft Teams in this browser, go to <strong>Chat</strong>, and expand
+      <strong>Teams and channels</strong> and each team. Then open this window again.
+    </p>
+
+    <section class="team" aria-labelledby="extras-title">
+      <div class="team-head">
+        <span class="name" id="extras-title">Simplify Teams</span>
+        <span class="links">
+          <button type="button" class="link" id="extras-show">Show all</button>
+          <button type="button" class="link" id="extras-hide">Hide all</button>
+        </span>
+      </div>
+      <div id="extras"></div>
+    </section>
+
+    <section class="tools">
+      <button type="button" id="show-all">Show everything</button>
+      <button type="button" id="refresh" title="Read the team and channel list from the Teams tab again">Refresh list</button>
+    </section>
+    <p id="refresh-status" class="status" hidden></p>
+    <button type="button" id="reload-tab" class="tools-btn" hidden>Reload Teams tab</button>
+
+    <details>
+      <summary>Reset</summary>
+      <p class="hint">
+        Forget the saved team and channel list (for example after channels were deleted or renamed in Teams).
+        Your show/hide choices are kept. Then click Refresh list.
+      </p>
+      <button type="button" id="forget" class="tools-btn">Clear saved list</button>
+    </details>
+
+    <footer class="hint">Settings are saved in this browser on this computer only.</footer>
+    <script src="../src/hide.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Room Filter for Microsoft Teams",
+  "version": "1.0.0",
+  "description": "Hide teams, channels and extra parts of Microsoft Teams on the web on shared room computers. Not affiliated with Microsoft.",
+  "minimum_chrome_version": "111",
+  "permissions": [
+    "storage"
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_title": "Room Filter for Microsoft Teams",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png"
+    },
+    "default_popup": "popup/popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://teams.microsoft.com/*",
+        "https://teams.cloud.microsoft/*"
+      ],
+      "js": [
+        "src/hide.js",
+        "src/rail.js"
+      ],
+      "run_at": "document_start",
+      "all_frames": true
+    }
+  ],
+  "short_name": "Room Filter"
+}
